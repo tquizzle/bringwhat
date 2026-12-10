@@ -6,8 +6,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
+        manualChunks(id) {
+          if (id.includes('react') || id.includes('react-dom')) {
+            return 'react-vendor';
+          }
         }
       }
     },
